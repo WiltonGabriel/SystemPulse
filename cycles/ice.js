@@ -6,8 +6,13 @@ window.Cycles.Ice = {
         player.x = W/2; player.y = H/2; 
         player.vx = 400; player.vy = 400; 
     },
-    handleInput: (player, audio) => {
-        let t = player.vx; player.vx = -player.vy; player.vy = t;
+    handleInput: (player, audio, parts, color, game) => {
+        let speed = Math.abs(player.vx);
+        if (game.isRightClick) {
+            player.vx = speed;
+        } else {
+            player.vx = -speed;
+        }
         audio.jump();
     },
     updatePlayer: (player, dt, isDown, W, H) => {

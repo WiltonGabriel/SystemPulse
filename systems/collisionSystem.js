@@ -32,6 +32,9 @@ class CollisionSystem {
 
         // 2. Obstacles
         for (let o of modeSys.obstacles) {
+            if (o.type === 'teleport' && !o.isSolid) {
+                continue; // Ignore collisions if warning phase
+            }
             if (o.type === 'orbit') {
                 let ox = w/2 + o.r * Math.cos(o.angle);
                 let oy = h/2 + o.r * Math.sin(o.angle);
