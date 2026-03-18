@@ -20,6 +20,8 @@ class GameEngine {
 
         this.isDown = false;
         this.wasDown = false;
+        this.isRightClick = false;
+        this.wasRightClick = false;
         this.mouseX = 0;
         this.mouseY = 0;
         
@@ -41,11 +43,32 @@ class GameEngine {
             if(e.target.closest('button')) return;
             if(e.cancelable) e.preventDefault(); 
             this.isDown = true; 
+            if (e.button === 2) {
+                this.isRightClick = true;
+            } else if (e.touches) {
+                // If touching on the right half of the screen
+                if (e.touches[0].clientX > this.W / 2) {
+                    this.isRightClick = true;
+                } else {
+                    this.isRightClick = false;
+                }
+            } else {
+                this.isRightClick = false;
+            }
         };
         const up = (e) => {
             if(e.target.closest('button')) return;
             if(e.cancelable) e.preventDefault(); 
             this.isDown = false; 
+            if (e.button === 2) {
+                this.isRightClick = false;
+            } else if (e.touches) {
+                if (e.changedTouches[0].clientX > this.W / 2) {
+                    this.isRightClick = false;
+                }
+            } else {
+                this.isRightClick = false;
+            }
         };
         const keydown = (e) => {
             if (e.code === 'Space') {
@@ -73,6 +96,7 @@ class GameEngine {
         window.addEventListener('touchstart', (e) => { move(e); down(e); }, {passive: false});
         window.addEventListener('touchend', up, {passive: false});
         window.addEventListener('touchmove', (e) => { move(e); if(e.cancelable) e.preventDefault(); }, {passive: false});
+        window.addEventListener('contextmenu', (e) => { e.preventDefault(); });
         window.addEventListener('keydown', keydown);
         window.addEventListener('keyup', keyup);
     }
@@ -87,6 +111,11 @@ class GameEngine {
         
         this.particles.clear();
         this.cycleSys.reset();
+        this.cycleSys.processCount = 1; // Explicitly ensure process resets
+        this.cycleSys.speedMult = 1.0;  // Explicitly ensure speed resets
+        if (this.canvas) {
+            this.canvas.style.filter = `hue-rotate(0deg)`; // Reset color filter
+        }
         this.modeSys.reset();
         
         if (this.benchmarkModeLock) {
@@ -213,6 +242,7 @@ class GameEngine {
         window.CollisionSystem.check(this.player, this.modeSys, this.W, this.H, () => this.die(), this.particles, this.audio, this.cycleSys.current.fg);
         
         this.wasDown = this.isDown;
+        this.wasRightClick = this.isRightClick;
     }
 
     draw() {

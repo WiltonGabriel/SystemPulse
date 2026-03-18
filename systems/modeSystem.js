@@ -77,13 +77,24 @@ class ModeSystem {
 
         for (let i = this.obstacles.length - 1; i >= 0; i--) {
             let o = this.obstacles[i];
-            if (o.type === 'orbit') {
+            if (o.type === 'teleport') {
+                o.timer += dt;
+                if (o.timer >= o.warningDuration) {
+                    o.isSolid = true;
+                    // It becomes deadly but stationary, remove it after some time to avoid clutter
+                    o.lifeTimer += dt;
+                    if (o.lifeTimer > 2.0) {
+                        this.obstacles.splice(i, 1);
+                        continue;
+                    }
+                }
+            } else if (o.type === 'orbit') {
                 o.r -= o.speed * dt;
                 if (o.r < 10) this.obstacles.splice(i, 1);
             } else {
                 o.x += o.vx * dt;
                 o.y += o.vy * dt;
-                if(cycleSys.current.id === 'HighIntensity' && Math.random()<0.1) o.y += window.MathUtils.rand(-15, 15);
+                if(cycleSys.current.id === 'HighIntensity' && o.type === 'erratic' && Math.random()<0.1) o.y += window.MathUtils.rand(-15, 15);
                 
                 if (o.x < -o.w - 100 || o.x > W + 100 || o.y < -o.h - 100 || o.y > H + 100) {
                     this.obstacles.splice(i, 1);
@@ -98,7 +109,21 @@ class ModeSystem {
         ctx.shadowColor = color;
 
         for (let o of this.obstacles) {
-            if (o.type === 'erratic') {
+            if (o.type === 'teleport') {
+                if (!o.isSolid) {
+                    // Draw warning (wireframe / transparent)
+                    ctx.strokeStyle = '#ff0000';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([5, 5]);
+                    ctx.strokeRect(o.x, o.y, o.w, o.h);
+                    ctx.setLineDash([]);
+                    continue; // Do not draw solid
+                } else {
+                    ctx.fillStyle = color;
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = color;
+                }
+            } else if (o.type === 'erratic') {
                 if (window.game) o.y = o.baseY + Math.sin(window.game.time * 5 + o.timeOffset) * 100;
             }
 
