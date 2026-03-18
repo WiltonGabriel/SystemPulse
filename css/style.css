@@ -1,0 +1,96 @@
+/* ========================================== */
+/* UI STYLES                                  */
+/* ========================================== */
+:root {
+    --primary: #39ff14;
+    --bg: #000;
+}
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%; 
+    background: #000; overflow: hidden; touch-action: none; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    user-select: none; -webkit-tap-highlight-color: transparent;
+}
+canvas { display: block; width: 100%; height: 100%; }
+
+/* Layout */
+#ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; display: flex; flex-direction: column; }
+
+/* Overlays (Start/Game Over/Pause) */
+.overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    color: #fff; transition: opacity 0.3s ease; pointer-events: auto;
+    backdrop-filter: blur(4px);
+}
+
+h1 { font-family: 'Courier New', Courier, monospace; font-size: 4rem; margin: 0; text-transform: uppercase; letter-spacing: 5px; text-shadow: 0 0 10px var(--primary); animation: pulse 2s infinite; color: var(--primary);}
+p { font-family: 'Courier New', Courier, monospace; font-size: 1.5rem; margin: 10px 0 30px; font-weight: 300; color: #aaa; }
+.score-display { font-family: 'Courier New', Courier, monospace; font-size: 2rem; font-weight: bold; margin-bottom: 20px; color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+/* Buttons */
+.btn {
+    font-family: 'Courier New', Courier, monospace;
+    background: transparent; color: var(--primary); border: 1px solid var(--primary);
+    padding: 15px 40px; font-size: 1.5rem; font-weight: bold; text-transform: uppercase;
+    letter-spacing: 2px; cursor: pointer; border-radius: 0px;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.2), inset 0 0 10px rgba(57, 255, 20, 0.1);
+    transition: all 0.2s; text-shadow: 0 0 5px var(--primary);
+    pointer-events: auto;
+}
+.btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px var(--primary); text-shadow: none; }
+.btn:active { transform: scale(0.95); }
+
+.icon-btn {
+    background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; font-size: 1.5rem; width: 50px; height: 50px;
+    border-radius: 50%; cursor: pointer; pointer-events: auto;
+    display: flex; justify-content: center; align-items: center;
+    transition: all 0.2s; backdrop-filter: blur(2px);
+}
+.icon-btn:hover { background: rgba(255,255,255,0.2); border-color: #fff; transform: scale(1.1); }
+
+/* HUD */
+#hud { flex: 1; position: relative; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; transition: opacity 0.3s; }
+.hud-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.score-board { font-family: 'Courier New', Courier, monospace; font-size: 1.2rem; color: var(--primary); text-shadow: 0 0 5px var(--primary); font-weight: normal; letter-spacing: 1px; }
+.controls { display: flex; gap: 10px; pointer-events: auto; }
+
+.process-item {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px dashed var(--primary);
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-shadow: 0 0 5px var(--primary);
+}
+.process-item:hover {
+    background: rgba(57, 255, 20, 0.2);
+    transform: scale(1.05);
+}
+.process-break {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.mode-announce {
+    font-family: 'Courier New', Courier, monospace;
+    position: absolute; top: 10%; left: 0; width: 100%; text-align: center;
+    font-size: 2.5rem; font-weight: bold; opacity: 0; transition: opacity 0.3s ease-out;
+    color: var(--primary); text-shadow: 0 0 10px currentColor; letter-spacing: 4px;
+    pointer-events: none;
+}
+
+/* Effects */
+.flash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; pointer-events: none; z-index: 200; }
+
+.hidden { display: none !important; opacity: 0 !important; pointer-events: none !important; }
+
+@keyframes pulse { 0% { text-shadow: 0 0 10px var(--primary); transform: scale(1); } 50% { text-shadow: 0 0 30px #fff, 0 0 10px var(--primary); transform: scale(1.05); } 100% { text-shadow: 0 0 10px var(--primary); transform: scale(1); } }
+@media (max-width: 600px) { h1 { font-size: 2.5rem; } p { font-size: 1.2rem; } .mode-announce { font-size: 2rem; } .icon-btn { width: 40px; height: 40px; font-size: 1.2rem; } }
